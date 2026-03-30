@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Call Center Chaos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-root">
+
+    <!-- LOADING SCREEN -->
+    <div id="screen-loading" class="screen active">
+      <div class="loading-emoji">📞</div>
+      <div class="loading-title">CALL CENTER CHAOS</div>
+      <div class="loading-bar-wrap">
+        <div class="loading-bar" id="loading-bar"></div>
+      </div>
+      <div class="loading-msg" id="loading-msg">Caricamento risorse...</div>
+    </div>
+
+    <!-- TITLE SCREEN -->
+    <div id="screen-title" class="screen">
+      <div class="title-bg"></div>
+      <div class="title-content">
+        <div class="title-emoji">📞</div>
+        <h1 class="title-text">CALL CENTER<br><span class="chaos-text">CHAOS</span></h1>
+        <p class="subtitle">La battaglia del call center universitario!</p>
+
+        <div class="player-count-select">
+          <p class="select-label">Quanti giocatori?</p>
+          <div class="count-btns">
+            <button class="count-btn active" data-count="1">1</button>
+            <button class="count-btn" data-count="2">2</button>
+            <button class="count-btn" data-count="3">3</button>
+            <button class="count-btn" data-count="4">4</button>
+          </div>
+        </div>
+
+        <div class="map-select">
+          <p class="select-label">Scegli la mappa</p>
+          <div class="map-btns">
+            <button class="map-btn active" data-map="classico">🏢 Classico</button>
+            <button class="map-btn" data-map="openspace">🌐 Open Space</button>
+            <button class="map-btn" data-map="corridoi">🚪 Corridoi</button>
+          </div>
+        </div>
+
+        <button class="btn-start" id="btn-start">INIZIA!</button>
+        <div class="controls-hint">
+          <span>P1: WASD</span>
+          <span>P2: ↑↓←→</span>
+          <span>P3: IJKL</span>
+          <span>P4: Num8456</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHARACTER SELECT SCREEN -->
+    <div id="screen-charsel" class="screen">
+      <div class="charsel-wrap">
+        <h2 class="charsel-title">SCEGLI IL TUO PERSONAGGIO</h2>
+        <div id="charsel-players"></div>
+        <button class="btn-start" id="btn-play">AL LAVORO! 🎮</button>
+      </div>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="screen-game" class="screen">
+      <div id="hud"></div>
+      <canvas id="game-canvas"></canvas>
+      <div id="mobile-controls">
+        <div class="dpad-wrap" id="dpad-p1">
+          <button class="dpad-btn dpad-up"    data-dir="up">▲</button>
+          <button class="dpad-btn dpad-left"  data-dir="left">◀</button>
+          <button class="dpad-btn dpad-center"></button>
+          <button class="dpad-btn dpad-right" data-dir="right">▶</button>
+          <button class="dpad-btn dpad-down"  data-dir="down">▼</button>
+          <div class="dpad-label">P1</div>
+        </div>
+      </div>
+      <div id="flash-overlay"></div>
+    </div>
+
+    <!-- END SCREEN -->
+    <div id="screen-end" class="screen">
+      <div class="end-wrap">
+        <h2 class="end-title">⏰ TEMPO SCADUTO!</h2>
+        <div id="end-scores"></div>
+        <button class="btn-start"    id="btn-restart">RIVINCITA! 🔄</button>
+        <button class="btn-secondary" id="btn-menu">Menu</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
